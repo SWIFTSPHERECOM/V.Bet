@@ -2,147 +2,149 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aviator Pro Max - Demo</title>
+<title>AVIATOR ULTRA</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
-  body{background:#0b0e14;color:#fff;min-height:100vh}
-  .topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:#12151f}
-  .logo{color:#f44336;font-weight:900;font-size:20px}
-  .logo span{color:#fff}
-  .balance{background:#1e2330;padding:7px 14px;border-radius:20px;font-weight:bold;font-size:14px}
-  .balance b{color:#4caf50}
-  .history{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#12151f}
-  .history span{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
-  .blue{background:#1a2a4a;color:#5b9bff}
-  .purple{background:#2a1a4a;color:#b47bff}
-  .pink{background:#3a1a2a;color:#ff5b8a}
-  .game-area{margin:12px;background:#000;border-radius:15px;height:320px;position:relative;overflow:hidden;border:1px solid #222}
-  .grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px, transparent 1px),linear-gradient(90deg,#ffffff08 1px, transparent 1px);background-size:30px 30px}
-  #curve{position:absolute;left:0;bottom:0;width:100%;height:100%}
-  #plane{position:absolute;left:15px;bottom:15px;font-size:42px;transition:all 0.1s;z-index:2;filter:drop-shadow(0 0 10px #f44336)}
-  #multiplier{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:3}
-  #multiplier h1{font-size:55px;text-shadow:0 0 20px #f44336}
-  #multiplier p{font-size:13px;color:#aaa;margin-top:5px}
-  #multiplier.crashed h1{color:#f44336}
-  .controls{padding:0 12px 20px}
-  .bet-box{background:#171a24;border-radius:12px;padding:14px;display:flex;gap:10px}
-  .bet-box input{flex:1;background:#0b0e14;border:1px solid #333;color:#fff;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;text-align:center;outline:none}
-  .quick{display:flex;gap:8px;margin-top:10px}
-  .quick button{background:#1e2330;color:#fff;padding:8px;flex:1;border-radius:8px;border:none;font-weight:bold}
-  #mainBtn{width:100%;padding:18px;border:none;border-radius:12px;font-size:20px;font-weight:900;margin-top:12px;color:#fff}
-  .betting{background:#28a745}
-  .cashout{background:#ff9800}
-  .countdown{background:#333;color:#aaa}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0a0f1e;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#111726;border-bottom:1px solid #222}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo i{color:#ff2d55;font-style:normal}
+.logo span{font-size:10px;background:#ff2d55;padding:2px 6px;border-radius:10px;margin-left:4px;vertical-align:middle}
+.wallet{display:flex;align-items:center;gap:8px;background:#1c2438;padding:8px 12px;border-radius:20px;font-weight:800;font-size:14px}
+.wallet b{color:#2ecc71}
+.history{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#0a0f1e;scrollbar-width:none}
+.history span{padding:6px 11px;border-radius:20px;font-size:13px;font-weight:800;flex-shrink:0}
+.b1{background:#152a4d;color:#5aa2ff}.b2{background:#2c184d;color:#c27bff}.b3{background:#4d1525;color:#ff5b8a}
+.stage{margin:12px;background:linear-gradient(180deg,#1a2a5a 0%,#0a0f1e 70%,#000 100%);border-radius:20px;height:340px;position:relative;overflow:hidden;border:1px solid #2a3550;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cloud{position:absolute;background:#ffffff18;border-radius:50%;filter:blur(8px)}
+#trail{position:absolute;left:0;bottom:0;width:100%;height:100%}
+#jet{position:absolute;left:18px;bottom:22px;font-size:48px;z-index:3;filter:drop-shadow(0 0 15px #ff2d55);transform:rotate(10deg)}
+.center{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:4;width:100%}
+.center h1{font-size:62px;font-weight:900;letter-spacing:-1px;text-shadow:0 4px 20px rgba(255,45,85,.6)}
+.center p{font-size:12px;letter-spacing:2px;color:#aab; margin-top:4px}
+.center .bigwin{font-size:14px;background:#2ecc71;color:#fff;padding:6px 14px;border-radius:20px;display:inline-block;margin-top:8px;font-weight:800}
+.bets{display:flex;gap:10px;padding:0 12px 12px}
+.betcard{flex:1;background:#151c2f;border:1px solid #2a3550;border-radius:16px;padding:12px}
+.betcard h3{font-size:11px;color:#888;letter-spacing:1px;margin-bottom:8px}
+.betcard .row{display:flex;gap:6px;margin-bottom:8px}
+.betcard input{width:100%;background:#0a0f1e;border:1px solid #2a3550;color:#fff;padding:12px;border-radius:10px;font-weight:800;text-align:center;font-size:16px;outline:none}
+.chips{display:flex;gap:5px;margin-bottom:10px}
+.chips button{flex:1;background:#1c2438;border:none;color:#fff;padding:7px;border-radius:20px;font-size:12px;font-weight:700}
+.main{width:100%;padding:15px;border:none;border-radius:12px;font-size:17px;font-weight:900;color:#fff;cursor:pointer}
+.green{background:linear-gradient(180deg,#2ecc71,#1e9e52)}
+.orange{background:linear-gradient(180deg,#ff9f2e,#ff6a00)}
+.grey{background:#2a2f42;color:#aaa}
+.live{background:#111726;margin:0 12px 16px;border-radius:14px;padding:12px}
+.live h4{font-size:12px;color:#888;margin-bottom:8px}
+.prow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e2438;font-size:13px}
+.prow b{color:#2ecc71}
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="logo">AVIATOR<span> PRO MAX</span></div>
-  <div class="balance">💰 <b id="bal">1000</b> coins</div>
+<div class="top">
+  <div class="logo"><i>✈</i> AVIATOR <span>ULTRA</span></div>
+  <div class="wallet">🪙 <b id="bal">1,000</b> <span style="color:#888">|</span> <span>👤</span></div>
 </div>
 
-<div class="history" id="history">
-  <span class="blue">2.45x</span><span class="purple">5.12x</span><span class="blue">1.83x</span><span class="pink">12.40x</span>
+<div class="history" id="hist">
+  <span class="b1">1.42x</span><span class="b2">4.88x</span><span class="b1">2.10x</span><span class="b3">11.25x</span><span class="b1">1.05x</span><span class="b2">3.67x</span><span class="b1">2.99x</span>
 </div>
 
-<div class="game-area">
-  <div class="grid"></div>
-  <canvas id="curve"></canvas>
-  <div id="plane">✈️</div>
-  <div id="multiplier">
-    <h1 id="multText">1.00x</h1>
-    <p id="status">WAITING FOR NEXT ROUND...</p>
+<div class="stage" id="stage">
+  <div class="cloud" style="width:90px;height:28px;top:40px;left:30px"></div>
+  <div class="cloud" style="width:120px;height:32px;top:90px;right:20px"></div>
+  <div class="cloud" style="width:70px;height:22px;top:160px;left:60%"></div>
+  <canvas id="trail"></canvas>
+  <div id="jet">🛩️</div>
+  <div class="center">
+    <h1 id="mult">1.00x</h1>
+    <p id="stat">WAITING FOR NEXT ROUND</p>
+    <div class="bigwin" id="winTag" style="display:none">YOU WON 🎉</div>
   </div>
 </div>
 
-<div class="controls">
-  <div class="bet-box">
-    <input type="number" id="betAmount" value="100" placeholder="BET">
-    <input type="number" id="autoCash" value="2.00" step="0.1" placeholder="AUTO 2.00x">
+<div class="bets">
+  <div class="betcard">
+    <h3>BET 1 • AUTO 2.00x</h3>
+    <div class="row"><input id="bet1" type="number" value="100"><input id="auto1" type="number" value="2.00" step="0.1"></div>
+    <div class="chips"><button onclick="setB(1,50)">50</button><button onclick="setB(1,100)">100</button><button onclick="setB(1,200)">200</button><button onclick="setB(1,500)">500</button></div>
+    <button class="main green" id="btn1" onclick="play(1)">BET 100</button>
   </div>
-  <div class="quick">
-    <button onclick="setBet(50)">50</button>
-    <button onclick="setBet(100)">100</button>
-    <button onclick="setBet(200)">200</button>
-    <button onclick="setBet(500)">500</button>
+  <div class="betcard">
+    <h3>BET 2 • AUTO OFF</h3>
+    <div class="row"><input id="bet2" type="number" value="200"><input id="auto2" type="number" value="0" step="0.1"></div>
+    <div class="chips"><button onclick="setB(2,50)">50</button><button onclick="setB(2,100)">100</button><button onclick="setB(2,200)">200</button><button onclick="setB(2,500)">500</button></div>
+    <button class="main green" id="btn2" onclick="play(2)">BET 200</button>
   </div>
-  <button id="mainBtn" class="betting" onclick="mainAction()">BET 100</button>
-  <p style="text-align:center;color:#888;font-size:12px;margin-top:8px">DEMO ONLY - FAKE COINS, NO REAL MONEY</p>
+</div>
+
+<div class="live">
+  <h4>● LIVE • 1,247 PLAYING</h4>
+  <div class="prow"><span>🔥 Big_Show • 500</span><span id="lp1">waiting...</span></div>
+  <div class="prow"><span>⭐ Attitude • 100</span><span id="lp2">waiting...</span></div>
+  <div class="prow"><span>💎 Player_247 • 1000</span><span id="lp3">waiting...</span></div>
 </div>
 
 <script>
-let balance=1000, bet=0, mult=1, flying=false, crashPoint=0, timer, countTimer;
-let canvas=document.getElementById('curve'), ctx=canvas.getContext('2d');
-function resize(){canvas.width=canvas.parentElement.clientWidth; canvas.height=canvas.parentElement.clientHeight;} resize();
-
-function setBet(v){document.getElementById('betAmount').value=v; updateBtn();}
-function updateBtn(){let b=document.getElementById('betAmount').value; if(!flying) document.getElementById('mainBtn').innerText='BET '+b;}
-document.getElementById('betAmount').addEventListener('input',updateBtn);
-
-function beep(freq){try{let a=new (window.AudioContext||window.webkitAudioContext)(); let o=a.createOscillator(); o.frequency.value=freq; o.connect(a.destination); o.start(); setTimeout(()=>o.stop(),150);}catch(e){}}
-
-function mainAction(){ if(!flying) startCountdown(); else cashOut(); }
-
-function startCountdown(){
-  bet=Number(document.getElementById('betAmount').value);
-  if(bet>balance){alert("No money!");return;}
-  let btn=document.getElementById('mainBtn'); btn.className='countdown'; btn.innerText='WAIT...';
-  let c=5;
-  document.getElementById('status').innerText='NEXT ROUND IN '+c+'...';
-  countTimer=setInterval(()=>{
-    c--; document.getElementById('status').innerText='NEXT ROUND IN '+c+'...';
-    beep(400);
-    if(c<=0){clearInterval(countTimer); placeBet();}
-  },1000);
-}
-
-function placeBet(){
-  balance-=bet; document.getElementById('bal').innerText=balance;
-  crashPoint=(Math.random()*9+1.1).toFixed(2);
-  mult=1; flying=true;
-  document.getElementById('status').innerText='FLYING...';
-  document.getElementById('multiplier').classList.remove('crashed');
-  let btn=document.getElementById('mainBtn'); btn.className='cashout'; btn.innerText='CASH OUT';
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  beep(800);
+let bal=1000, playing=false, mult=1, crash=0, timer;
+let cv=document.getElementById('trail'), ctx=cv.getContext('2d');
+function fit(){cv.width=cv.parentElement.clientWidth; cv.height=cv.parentElement.clientHeight} fit(); window.onresize=fit;
+function setB(n,v){document.getElementById('bet'+n).value=v; upd(n)}
+function upd(n){if(!playing) document.getElementById('btn'+n).innerText='BET '+document.getElementById('bet'+n).value}
+function fmt(n){return n.toLocaleString()}
+function play(n){
+  let btn=document.getElementById('btn'+n);
+  if(btn.innerText.includes('CASH')) return cash(n);
+  let bet=+document.getElementById('bet'+n).value;
+  if(bet>bal){alert('No money!');return}
+  if(playing) return;
+  bal-=bet; document.getElementById('bal').innerText=fmt(bal);
+  playing=true; crash=(Math.random()*9+1.1).toFixed(2); mult=1;
+  document.getElementById('stat').innerText='FLYING... CRASH AT ?';
+  document.getElementById('winTag').style.display='none';
+  document.getElementById('btn'+n).className='main orange'; document.getElementById('btn'+n).innerText='CASH OUT';
+  ctx.clearRect(0,0,cv.width,cv.height);
   timer=setInterval(()=>{
-    mult+=0.04;
-    document.getElementById('multText').innerText=mult.toFixed(2)+'x';
-    document.getElementById('multText').style.color = mult>5 ? '#b47bff' : mult>2 ? '#ff9800' : '#fff';
-    let x=mult*28, y=canvas.height-(mult*18);
-    if(x>canvas.width-40) x=canvas.width-40;
-    if(y<20) y=20;
-    document.getElementById('plane').style.left=x+'px';
-    document.getElementById('plane').style.bottom=(canvas.height-y-20)+'px';
-    ctx.strokeStyle='#f44336'; ctx.lineWidth=3; ctx.beginPath();
-    ctx.moveTo(0,canvas.height); ctx.quadraticCurveTo(x/2, canvas.height-10, x, y); ctx.stroke();
-    let auto=Number(document.getElementById('autoCash').value);
-    if(auto>1 && mult>=auto){ cashOut(); return; }
-    if(mult>=crashPoint) doCrash();
-  },50);
+    mult+=0.035;
+    let m=document.getElementById('mult'); m.innerText=mult.toFixed(2)+'x';
+    m.style.color= mult>6?'#c27bff': mult>2?'#ff9f2e':'#fff';
+    let x=mult*30, y=cv.height-(mult*22);
+    if(x>cv.width-60) x=cv.width-60; if(y<30) y=30;
+    document.getElementById('jet').style.left=x+'px';
+    document.getElementById('jet').style.bottom=(cv.height-y-10)+'px';
+    // trail with fill
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.beginPath(); ctx.moveTo(0,cv.height); ctx.quadraticCurveTo(x/2,cv.height-5,x,y); ctx.lineTo(x,cv.height); ctx.closePath();
+    ctx.fillStyle='rgba(255,45,85,0.18)'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0,cv.height); ctx.quadraticCurveTo(x/2,cv.height-5,x,y); ctx.strokeStyle='#ff2d55'; ctx.lineWidth=4; ctx.stroke();
+    // live fake players
+    document.getElementById('lp1').innerText='@ '+mult.toFixed(2)+'x';
+    // auto cash for this bet
+    let auto=+document.getElementById('auto'+n).value;
+    if(auto>1 && mult>=auto){ cash(n); return; }
+    if(mult>=crash) doCrash(n);
+  },45);
 }
-function cashOut(){
-  clearInterval(timer); flying=false;
-  let win=Math.floor(bet*mult); balance+=win; document.getElementById('bal').innerText=balance;
-  document.getElementById('status').innerText='YOU WON '+win+' COINS 🎉';
-  beep(1000);
-  resetBtn();
+function cash(n){
+  clearInterval(timer); playing=false;
+  let bet=+document.getElementById('bet'+n).value;
+  let win=Math.floor(bet*mult); bal+=win; document.getElementById('bal').innerText=fmt(bal);
+  document.getElementById('stat').innerText='CASHED OUT @ '+mult.toFixed(2)+'x';
+  let w=document.getElementById('winTag'); w.style.display='inline-block'; w.innerText='YOU WON '+fmt(win)+' 🪙';
+  resetBtn(n);
 }
-function doCrash(){
-  clearInterval(timer); flying=false;
-  document.getElementById('multText').innerText='CRASHED @ '+crashPoint+'x';
-  document.getElementById('multiplier').classList.add('crashed');
-  document.getElementById('status').innerText='YOU LOST '+bet+' COINS';
-  beep(150);
-  let h=document.getElementById('history'); let s=document.createElement('span');
-  s.innerText=crashPoint+'x'; s.className= crashPoint>10?'pink':crashPoint>3?'purple':'blue';
-  h.prepend(s);
-  resetBtn();
+function doCrash(n){
+  clearInterval(timer); playing=false;
+  document.getElementById('mult').innerText='FLEW AWAY @ '+crash+'x';
+  document.getElementById('mult').style.color='#ff2d55';
+  document.getElementById('stat').innerText='CRASHED! YOU LOST';
+  let h=document.getElementById('hist'); let s=document.createElement('span'); s.innerText=crash+'x'; s.className= crash>10?'b3':crash>3?'b2':'b1'; h.prepend(s);
+  resetBtn(n);
 }
-function resetBtn(){
-  let btn=document.getElementById('mainBtn'); btn.className='betting'; updateBtn();
-  setTimeout(()=>{document.getElementById('plane').style.left='15px'; document.getElementById('plane').style.bottom='15px'; ctx.clearRect(0,0,canvas.width,canvas.height); document.getElementById('multText').innerText='1.00x'; document.getElementById('multText').style.color='#fff'; document.getElementById('status').innerText='WAITING FOR NEXT ROUND...';},2500);
+function resetBtn(n){
+  let b=document.getElementById('btn'+n); b.className='main green'; upd(n);
+  setTimeout(()=>{document.getElementById('jet').style.left='18px'; document.getElementById('jet').style.bottom='22px'; ctx.clearRect(0,0,cv.width,cv.height); let m=document.getElementById('mult'); m.innerText='1.00x'; m.style.color='#fff'; document.getElementById('stat').innerText='WAITING FOR NEXT ROUND';},2500);
 }
 </script>
 </body>
